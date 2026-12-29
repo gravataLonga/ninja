@@ -92,13 +92,13 @@ func (r *Repl) Start() {
 		evaluated := evaluator.Eval(program, r.env)
 
 		if _, ok := evaluated.(*object.Error); ok {
-			r.Output("error", evaluated.Inspect())
+			r.Output("error", "%s", evaluated.Inspect())
 			r.Output("program", "\n")
 			continue
 		}
 
 		if evaluated != nil {
-			r.Output("program", evaluated.Inspect())
+			r.Output("program", "%s", evaluated.Inspect())
 			r.Output("program", "\n")
 		}
 	}
@@ -118,7 +118,7 @@ func (r *Repl) printParserErrors(errors []string) {
 	r.Output("error", "We got some parser errors.\n")
 	r.Output("error", "\tparser errors:\n")
 	for _, msg := range errors {
-		r.Output("error", "\t\t"+msg+"\n")
+		r.Output("error", "\t\t%s\n", msg)
 	}
 }
 
@@ -126,7 +126,7 @@ func (r *Repl) printSemanticErrors(errors []string) {
 	r.Output("error", "We got some semantic errors.\n")
 	r.Output("error", "\tsemantic errors:\n")
 	for _, msg := range errors {
-		r.Output("error", "\t\t"+msg+"\n")
+		r.Output("error", "\t\t%s\n", msg)
 	}
 }
 

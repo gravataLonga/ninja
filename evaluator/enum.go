@@ -33,7 +33,7 @@ func evalScopeOperatorExpression(node *ast.ScopeOperatorExpression, env *object.
 
 	v, ok := env.Get(access.Value)
 	if !ok {
-		return object.NewErrorFormat("identifier not found: " + access.Value)
+		return object.NewErrorFormat("identifier not found: %s", access.Value)
 	}
 
 	enum, ok := v.(*object.Enum)

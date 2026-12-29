@@ -86,7 +86,7 @@ func execCode(input string, writer io.Writer) {
 	}*/
 	evaluated := evaluator.Eval(program, env)
 	if evaluated != nil {
-		fmt.Fprintf(writer, evaluated.Inspect())
+		fmt.Fprint(writer, evaluated.Inspect())
 	}
 }
 
